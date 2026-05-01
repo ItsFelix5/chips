@@ -1,0 +1,245 @@
+:root {
+	font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+	line-height: 1.5;
+	font-weight: 400;
+
+	color-scheme: light dark;
+	color: rgba(255, 255, 255, 0.87);
+	background-color: #242424;
+
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	user-select: none;
+}
+
+body {
+	margin: 0;
+	height: 100vh;
+	background: #0b0b0c;
+	color: #eaeaea;
+}
+.editor {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	cursor: grab;
+}
+
+html,
+body {
+	overflow: hidden;
+}
+
+h1 {
+	font-size: 3.2em;
+	line-height: 1.1;
+}
+
+.canvas {
+	background: linear-gradient(#081018, #071018);
+}
+
+.card {
+	padding: 2em;
+}
+
+#app {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 2rem;
+	padding: 8px;
+	font-family: system-ui, sans-serif;
+	min-height: 100vh;
+}
+
+button {
+	border-radius: 8px;
+	border: 1px solid transparent;
+	padding: 0.6em 1.2em;
+	font-size: 1em;
+	font-weight: 500;
+	font-family: inherit;
+	background-color: #1a1a1a;
+	cursor: pointer;
+	transition: border-color 0.25s;
+}
+button:focus,
+button:focus-visible {
+	outline: 4px auto -webkit-focus-ring-color;
+}
+
+.reset-view {
+	position: absolute;
+	right: 12px;
+	top: 12px;
+	z-index: 10000;
+	background: #121217;
+	border: 1px solid #333;
+	padding: 6px 8px;
+	border-radius: 6px;
+}
+.menu-area {
+	position: absolute;
+	left: 12px;
+	top: 12px;
+	z-index: 10000;
+}
+.menu-button {
+	background: #121217;
+	border: 1px solid #333;
+	padding: 6px 8px;
+	border-radius: 6px;
+}
+.menu {
+	padding: 10px;
+	background: #121217;
+	border: 1px solid #222;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+	border-radius: 6px;
+	display: flex;
+	flex-direction: column;
+	width: fit-content;
+}
+
+.menu button {
+	padding: 8px 12px;
+	background: transparent;
+	border: none;
+	text-align: left;
+	width: 100%;
+	cursor: pointer;
+}
+
+.menu button:hover {
+	background: rgba(0, 0, 0, 0.04);
+}
+:root .editor.is-panning,
+:root .editor.is-dragging {
+	cursor: grabbing;
+}
+.canvas {
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+.gate-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+}
+
+:root body.is-dragging-gate .gate-layer {
+	z-index: 10001;
+	pointer-events: auto;
+}
+
+.gate {
+	position: absolute;
+	width: 90px;
+	height: 40px;
+	background: linear-gradient(#222, #111);
+	border: 1px solid #444;
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+	color: #e6e6e6;
+	touch-action: none;
+	display: block;
+	padding: 0;
+	border: none;
+	cursor: move;
+	z-index: 2;
+}
+.gate.selected {
+	box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.6);
+	border-color: #6b6cff;
+}
+.gate:focus {
+	outline: 2px solid #69f1d9;
+}
+.label {
+	text-align: center;
+	font-size: 12px;
+	padding-top: 8px;
+}
+.port {
+	position: absolute;
+	width: 10px;
+	height: 10px;
+	background: #0aa;
+	border-radius: 50%;
+	box-shadow: 0 0 6px rgba(10, 170, 170, 0.4);
+	border: 2px solid rgba(255, 255, 255, 0.06);
+	padding: 0;
+	border: none;
+}
+.port:hover {
+	background: #ffff66;
+	box-shadow: 0 0 6px #ffff6644;
+}
+.val {
+	position: absolute;
+	right: 6px;
+	top: 6px;
+	background: #0aa;
+	color: #012;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.palette {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	gap: 8px;
+	padding: 10px 12px;
+	background: linear-gradient(#06060a, #0a0a0c);
+	border-top: 1px solid #222;
+	justify-content: center;
+	z-index: 9999;
+}
+.palette button {
+	padding: 8px 12px;
+	background: #121217;
+	color: #e6e6e6;
+	border: 1px solid #333;
+	border-radius: 6px;
+	cursor: move;
+}
+.palette button:hover {
+	background: #202029;
+}
+:root body.is-dragging-gate .palette {
+	z-index: 1;
+	pointer-events: none;
+}
+
+.gate-layer {
+	position: relative;
+}
+.gate-layer-inner {
+	width: 100%;
+	height: 100%;
+}
+.selection-rect {
+	position: absolute;
+	border: 1px dashed rgba(200, 220, 255, 0.9);
+	background: rgba(120, 150, 255, 0.08);
+	pointer-events: none;
+	z-index: 9999;
+}
